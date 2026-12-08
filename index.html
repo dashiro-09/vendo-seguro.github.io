@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Vendo seguro</title>
+<meta name="claude:search" content="Página para comerciantes de mercado: registra las ventas y gastos del día, calcula inversión, ingresos y ganancia bruta y neta, muestra resúmenes por mes con gráfico y ofrece consejos de seguridad digital. Parecida a un cuaderno de ventas o una libreta de cuentas para el celular. Los datos se guardan solo en el dispositivo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F6F2;--card:#FFFFFF;--ink:#16261D;--mute:#58695F;--line:#D3E0D6;--green:#14583F;--onGreen:#FFFFFF;--sun:#F5B50A;--onSun:#2A2100;--red:#B3342F;--bar:#2E8B66;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A14;--card:#17271F;--ink:#E8F2EB;--mute:#9DB1A5;--line:#2B4034;--green:#7FD1A8;--onGreen:#0E1A14;--sun:#F5B50A;--onSun:#2A2100;--red:#FF8A84;--bar:#4FB68A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1A14;--card:#17271F;--ink:#E8F2EB;--mute:#9DB1A5;--line:#2B4034;--green:#7FD1A8;--onGreen:#0E1A14;--sun:#F5B50A;--onSun:#2A2100;--red:#FF8A84;--bar:#4FB68A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Nunito,"Segoe UI",system-ui,sans-serif;padding-bottom:96px}
+main{max-width:640px;margin:0 auto;padding:20px 16px}
+h1{font-size:30px;line-height:1.1;margin:0;font-weight:800;color:var(--green)}
+.tag{margin:4px 0 20px;color:var(--mute)}
+h2{font-size:21px;margin:24px 0 10px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+input{width:100%;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:10px;padding:13px 16px;background:var(--green);color:var(--onGreen);width:100%;margin-top:14px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.warn{background:var(--red);color:#fff}
+.hint{font-size:15px;color:var(--mute);margin:10px 0 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat small{display:block;color:var(--mute);font-size:14px;font-weight:700}
+.stat b{font-size:22px;font-weight:800}
+.stat.main{grid-column:1/-1;background:var(--green);border-color:var(--green)}
+.stat.main small,.stat.main b{color:var(--onGreen)}
+.stat.main b{font-size:32px}
+.neg{color:var(--red)}
+.stat.main .neg{color:var(--sun)}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.list li:last-child{border-bottom:0}
+.x{font:inherit;font-weight:800;border:1.5px solid var(--line);background:transparent;color:var(--red);border-radius:8px;padding:6px 10px;cursor:pointer}
+.empty{color:var(--mute);margin:0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;font:inherit;font-weight:800;padding:16px 4px;border:0;background:transparent;color:var(--mute);cursor:pointer}
+nav button[aria-current="true"]{color:var(--green);box-shadow:inset 0 3px 0 var(--sun)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details:last-child{border-bottom:0}
+summary{font-weight:800;cursor:pointer}
+details ul{margin:8px 0 0;padding-left:20px}
+details li{margin:4px 0}
+svg{width:100%;height:auto;display:block}
+.b{fill:var(--bar)}.ax{fill:var(--mute);font:12px Nunito,sans-serif}
+.safe{border-left:6px solid var(--sun)}
+[hidden]{display:none!important}
+.toast{position:fixed;left:16px;right:16px;bottom:84px;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:10px;font-weight:700;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>Vendo seguro</h1>
+<p class="tag">Tus ventas ordenadas y tu negocio protegido.</p>
+
+<section id="v-hoy">
+<div class="card"><label for="dia">Día de trabajo</label><input type="date" id="dia"></div>
+<div class="stats" id="st-dia"></div>
+
+<h2>Anotar una venta</h2>
+<div class="card">
+<label for="prod">Producto</label><input id="prod" placeholder="Ejemplo: papa" autocomplete="off">
+<label for="qty">Cantidad vendida (kg o unidades)</label><input id="qty" type="number" inputmode="decimal" min="0" step="any">
+<div class="row"><div><label for="buy">Precio de compra (S/)</label><input id="buy" type="number" inputmode="decimal" min="0" step="any"></div>
+<div><label for="sell">Precio de venta (S/)</label><input id="sell" type="number" inputmode="decimal" min="0" step="any"></div></div>
+<p class="hint" id="prev">Ganancia de esta venta: S/ 0.00</p>
+<button class="btn" id="add-s">Guardar venta</button>
+</div>
+<div class="card"><h2 style="margin-top:0">Ventas del día</h2><ul class="list" id="l-s"></ul></div>
+
+<h2>Anotar un gasto</h2>
+<div class="card">
+<label for="gd">Detalle (bolsas, transporte, alquiler)</label><input id="gd" autocomplete="off">
+<label for="gm">Monto (S/)</label><input id="gm" type="number" inputmode="decimal" min="0" step="any">
+<button class="btn" id="add-g">Guardar gasto</button>
+</div>
+<div class="card"><h2 style="margin-top:0">Gastos del día</h2><ul class="list" id="l-g"></ul></div>
+</section>
+
+<section id="v-mes" hidden>
+<div class="card"><label for="mes">Mes</label><input type="month" id="mes"></div>
+<div class="stats" id="st-mes"></div>
+<h2>Ingresos por día</h2>
+<div class="card" id="chart"></div>
+<h2>Productos que más ganancia dejan</h2>
+<div class="card"><ul class="list" id="l-p"></ul></div>
+<h2>Todos los meses</h2>
+<div class="card"><ul class="list" id="l-m"></ul></div>
+</section>
+
+<section id="v-seg" hidden>
+<h2 style="margin-top:0">Consejos para vender seguro</h2>
+<div class="card">
+<details open><summary>Contraseñas y cuentas</summary><ul><li>Usa contraseñas largas y distintas en cada cuenta.</li><li>Activa la verificación en dos pasos en WhatsApp.</li><li>Nunca compartas los códigos que te llegan por mensaje, aunque digan ser del banco.</li></ul></details>
+<details><summary>Cobros por Yape y Plin</summary><ul><li>Confirma el pago dentro de la aplicación, no solo con una captura, porque puede ser falsa.</li><li>Si alguien dice que se equivocó y pide que le devuelvas dinero, revisa primero en tu aplicación que sí te llegó.</li><li>No escanees códigos QR de personas desconocidas.</li></ul></details>
+<details><summary>Mensajes sospechosos</summary><ul><li>Desconfía de enlaces inesperados, premios y mensajes con urgencia.</li><li>Ante la duda, no respondas y llama al número oficial de la entidad.</li></ul></details>
+<details><summary>Datos de tus clientes</summary><ul><li>Guarda solo los datos que necesitas.</li><li>No publiques teléfonos, direcciones ni documentos en redes o grupos.</li></ul></details>
+<details><summary>Redes sociales</summary><ul><li>Separa tu cuenta personal de la cuenta del negocio.</li><li>Revisa quién puede ver y comentar tus publicaciones, y bloquea cuentas sospechosas.</li><li>Atiende con respeto y no difundas rumores.</li></ul></details>
+<details><summary>Inteligencia artificial responsable</summary><ul><li>Úsala para redactar mensajes u ordenar listas, pero revisa lo que responde porque puede equivocarse.</li><li>No escribas datos personales, números de cuenta ni información de clientes.</li><li>Desconfía de audios o imágenes que pidan dinero: pueden estar manipulados.</li></ul></details>
+</div>
+<div class="card safe"><b>Tu privacidad.</b> Lo que anotas en esta página se guarda solo en este celular. No se envía a ningún sitio y no pedimos datos personales. Si borras los datos del navegador o cambias de celular, el registro se pierde.</div>
+<div class="card"><b>Borrar mis datos</b>
+<p class="hint">Elimina todas las ventas y gastos guardados en este celular.</p>
+<button class="btn alt" id="wipe">Borrar todo</button>
+<div id="wipe-ok" hidden><p class="hint"><b>Esta acción no se puede deshacer.</b></p><button class="btn warn" id="wipe-y">Sí, borrar todo</button><button class="btn alt" id="wipe-n">Cancelar</button></div>
+</div>
+</section>
+</main>
+<nav>
+<button data-v="hoy" aria-current="true">Hoy</button>
+<button data-v="mes">Resumen</button>
+<button data-v="seg">Seguridad</button>
+</nav>
+<div class="toast" id="toast" hidden></div>
+<script>
+var KEY='vendoseguro:v1',S={sales:[],exp:[]};
+try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p&&Array.isArray(p.sales)&&Array.isArray(p.exp))S=p}}catch(e){}
+var $=function(i){return document.getElementById(i)};
+var money=function(n){return 'S/ '+n.toFixed(2)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},2500)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar en este navegador.')}}
+function pad(n){return String(n).padStart(2,'0')}
+function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function tot(sa,ex){var c=0,i=0;sa.forEach(function(s){c+=s.qty*s.buy;i+=s.qty*s.sell});var g=ex.reduce(function(a,e){return a+e.amount},0);return{c:c,i:i,gb:i-c,g:g,gn:i-c-g}}
+function cls(n){return n<0?' class="neg"':''}
+function stats(t){return '<div class="stat main"><small>Ganancia neta</small><b'+cls(t.gn)+'>'+money(t.gn)+'</b></div>'+
+'<div class="stat"><small>Ingresos</small><b>'+money(t.i)+'</b></div><div class="stat"><small>Inversión</small><b>'+money(t.c)+'</b></div>'+
+'<div class="stat"><small>Ganancia bruta</small><b'+cls(t.gb)+'>'+money(t.gb)+'</b></div><div class="stat"><small>Gastos</small><b>'+money(t.g)+'</b></div>'}
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?NaN:v}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function day(){return $('dia').value||today()}
+function renderDay(){
+var d=day(),sa=S.sales.filter(function(s){return s.date===d}),ex=S.exp.filter(function(e){return e.date===d});
+$('st-dia').innerHTML=stats(tot(sa,ex));
+$('l-s').innerHTML=sa.length?sa.map(function(s){return '<li><span><b>'+esc(s.product)+'</b><br>'+s.qty+' × '+money(s.sell)+' = '+money(s.qty*s.sell)+'</span><button class="x" data-ds="'+s.id+'" aria-label="Quitar venta">Quitar</button></li>'}).join(''):'<li><p class="empty">Aún no hay ventas este día. Anota la primera arriba.</p></li>';
+$('l-g').innerHTML=ex.length?ex.map(function(e){return '<li><span><b>'+esc(e.desc)+'</b><br>'+money(e.amount)+'</span><button class="x" data-dg="'+e.id+'" aria-label="Quitar gasto">Quitar</button></li>'}).join(''):'<li><p class="empty">Aún no hay gastos este día.</p></li>';
+}
+function renderMonth(){
+var m=$('mes').value||today().slice(0,7),sa=S.sales.filter(function(s){return s.date.slice(0,7)===m}),ex=S.exp.filter(function(e){return e.date.slice(0,7)===m});
+$('st-mes').innerHTML=stats(tot(sa,ex));
+var y=+m.slice(0,4),mo=+m.slice(5,7),n=new Date(y,mo,0).getDate(),inc=[],mx=0,k;
+for(k=1;k<=n;k++){var ds=m+'-'+pad(k),v=0;sa.forEach(function(s){if(s.date===ds)v+=s.qty*s.sell});inc.push(v);if(v>mx)mx=v}
+if(!mx){$('chart').innerHTML='<p class="empty">Este mes aún no tiene ventas para graficar.</p>'}
+else{var w=320,h=150,bw=w/n,o='<svg viewBox="0 0 '+w+' '+(h+20)+'" role="img" aria-label="Ingresos por día del mes">';
+inc.forEach(function(v,i){var bh=v/mx*h;o+='<rect class="b" x="'+(i*bw+1)+'" y="'+(h-bh)+'" width="'+Math.max(bw-2,1)+'" height="'+bh+'" rx="2"></rect>'});
+[1,Math.ceil(n/2),n].forEach(function(d){o+='<text class="ax" x="'+((d-.5)*bw)+'" y="'+(h+16)+'" text-anchor="middle">'+d+'</text>'});
+$('chart').innerHTML=o+'</svg><p class="hint">Día más alto: '+money(mx)+'</p>'}
+var pr={};sa.forEach(function(s){var q=s.product.trim().toLowerCase();pr[q]=(pr[q]||0)+s.qty*(s.sell-s.buy)});
+var pl=Object.keys(pr).sort(function(a,b){return pr[b]-pr[a]});
+$('l-p').innerHTML=pl.length?pl.map(function(q){return '<li><b>'+esc(q)+'</b><span>'+money(pr[q])+'</span></li>'}).join(''):'<li><p class="empty">Sin ventas este mes.</p></li>';
+var ms={};S.sales.forEach(function(s){ms[s.date.slice(0,7)]=1});S.exp.forEach(function(e){ms[e.date.slice(0,7)]=1});
+var ml=Object.keys(ms).sort().reverse();
+$('l-m').innerHTML=ml.length?ml.map(function(q){var t=tot(S.sales.filter(function(s){return s.date.slice(0,7)===q}),S.exp.filter(function(e){return e.date.slice(0,7)===q}));var nm=new Date(+q.slice(0,4),+q.slice(5,7)-1,1).toLocaleDateString('es-PE',{month:'long',year:'numeric'});return '<li><span><b>'+esc(nm)+'</b><br>Ingresos '+money(t.i)+'</span><b'+cls(t.gn)+'>'+money(t.gn)+'</b></li>'}).join(''):'<li><p class="empty">Cuando anotes ventas, cada mes aparecerá aquí con su ganancia neta.</p></li>';
+}
+function prev(){var q=num('qty'),b=num('buy'),s=num('sell');var g=(isNaN(q)||isNaN(b)||isNaN(s))?0:q*(s-b);$('prev').innerHTML='Ganancia de esta venta: <b'+cls(g)+'>'+money(g)+'</b>'}
+['qty','buy','sell'].forEach(function(i){$(i).addEventListener('input',prev)});
+$('add-s').onclick=function(){var pn=$('prod').value.trim(),q=num('qty'),b=num('buy'),s=num('sell');
+if(!pn||isNaN(q)||isNaN(b)||isNaN(s)||q<=0||b<0||s<0){toast('Completa producto, cantidad y precios.');return}
+S.sales.push({id:uid(),date:day(),product:pn,qty:q,buy:b,sell:s});save();
+['prod','qty','buy','sell'].forEach(function(i){$(i).value=''});prev();renderDay();toast('Venta guardada.')};
+$('add-g').onclick=function(){var d=$('gd').value.trim(),m=num('gm');if(!d||isNaN(m)||m<=0){toast('Completa el detalle y el monto.');return}
+S.exp.push({id:uid(),date:day(),desc:d,amount:m});save();$('gd').value='';$('gm').value='';renderDay();toast('Gasto guardado.')};
+document.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-ds'),b=e.target.getAttribute&&e.target.getAttribute('data-dg');
+if(a){S.sales=S.sales.filter(function(s){return s.id!==a});save();renderDay()}
+if(b){S.exp=S.exp.filter(function(s){return s.id!==b});save();renderDay()}});
+$('dia').onchange=renderDay;$('mes').onchange=renderMonth;
+document.querySelectorAll('nav button').forEach(function(bt){bt.onclick=function(){var v=bt.getAttribute('data-v');
+['hoy','mes','seg'].forEach(function(x){$('v-'+x).hidden=x!==v});
+document.querySelectorAll('nav button').forEach(function(o){o.setAttribute('aria-current',o===bt?'true':'false')});
+if(v==='mes')renderMonth();window.scrollTo(0,0)}});
+$('wipe').onclick=function(){$('wipe-ok').hidden=false};$('wipe-n').onclick=function(){$('wipe-ok').hidden=true};
+$('wipe-y').onclick=function(){S={sales:[],exp:[]};save();$('wipe-ok').hidden=true;renderDay();toast('Datos borrados.')};
+$('dia').value=today();$('mes').value=today().slice(0,7);renderDay();
+</script>
+</body>
+</html>
